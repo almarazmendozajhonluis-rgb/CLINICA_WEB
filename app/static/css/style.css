@@ -1,0 +1,27 @@
+body{
+    background:#f5f7fa;
+}
+
+.card{
+    border:none;
+    border-radius:20px;
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+}
+
+.navbar{
+    border-radius:0 0 15px 15px;
+}
+
+.btn{
+    border-radius:12px;
+}
+
+.table{
+    background:white;
+    border-radius:15px;
+    overflow:hidden;
+}

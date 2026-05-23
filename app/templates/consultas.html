@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between mb-4">
+
+<h2>
+
+<i class="bi bi-heart-pulse"></i>
+Consultas Médicas
+
+</h2>
+
+<a href="/crear_consulta"
+class="btn btn-danger">
+
+<i class="bi bi-plus-circle"></i>
+Nueva Consulta
+
+</a>
+
+</div>
+
+<div class="card shadow p-4">
+
+<table class="table table-hover">
+
+<thead class="table-danger">
+
+<tr>
+
+<th>ID</th>
+<th>Fecha</th>
+<th>Médico</th>
+<th>Paciente</th>
+<th>Diagnóstico</th>
+<th>Tratamiento</th>
+<th>Acciones</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for consulta in consultas %}
+
+<tr>
+
+<td>
+{{ consulta.id_consulta }}
+</td>
+
+<td>
+{{ consulta.fecha }}
+</td>
+
+<td>
+{{ consulta.medico.nombre }}
+</td>
+
+<td>
+{{ consulta.paciente.nombre }}
+</td>
+
+<td>
+{{ consulta.diagnostico }}
+</td>
+
+<td>
+{{ consulta.tratamiento }}
+</td>
+
+<td>
+
+<a href="/eliminar_consulta/{{ consulta.id_consulta }}"
+class="btn btn-danger">
+
+<i class="bi bi-trash"></i>
+
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+{% endblock %}

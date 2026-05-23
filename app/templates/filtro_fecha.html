@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2 class="mb-4">
+
+<i class="bi bi-calendar-check"></i>
+Filtro de Consultas
+
+</h2>
+
+<div class="card shadow p-4 mb-4">
+
+<form method="GET">
+
+<input
+type="date"
+name="fecha"
+class="form-control mb-3">
+
+<button class="btn btn-danger">
+
+Buscar
+
+</button>
+
+</form>
+
+</div>
+
+<div class="card shadow p-4">
+
+<table class="table">
+
+<thead class="table-danger">
+
+<tr>
+
+<th>Médico</th>
+<th>Paciente</th>
+<th>Diagnóstico</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for consulta in consultas %}
+
+<tr>
+
+<td>
+{{ consulta.medico.nombre }}
+</td>
+
+<td>
+{{ consulta.paciente.nombre }}
+</td>
+
+<td>
+{{ consulta.diagnostico }}
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+{% endblock %}
